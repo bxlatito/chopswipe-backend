@@ -21,12 +21,6 @@ print("Creating database tables...")
 Base.metadata.create_all(bind=engine)
 print("Done!")
 
-# TEMPORARY — remove after use
-@app.get("/reset-db")
-def reset_db():
-    Base.metadata.drop_all(bind=engine)
-    Base.metadata.create_all(bind=engine)
-    return {"message": "Database reset successfully"}
 
 app.include_router(auth.router)
 app.include_router(listings.router)
